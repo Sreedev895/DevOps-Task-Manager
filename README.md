@@ -48,4 +48,4 @@ Automated deployment tested using Jenkins CI/CD.
 **Application URL:** `http://YOUR-EC2-PUBLIC-IP:5000`
 
 ## Project Outcome
-hello how are you hi
+hello
