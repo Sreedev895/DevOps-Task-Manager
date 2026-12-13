@@ -48,4 +48,3 @@ Automated deployment tested using Jenkins CI/CD.
 
 ## Project Outcome
 
-Successfully implemented an automated CI/CD workflow where pushing code to GitHub triggers Jenkins to test, build, and deploy the application automatically.
