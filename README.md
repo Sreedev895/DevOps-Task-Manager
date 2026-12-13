@@ -23,6 +23,7 @@ DevOps Task Manager is a simple web application that allows users to add, comple
 Developer → GitHub → GitHub Webhook → Jenkins Pipeline → Docker Build → Docker Compose → AWS EC2 → Flask Application
 
 ## CI/CD Pipeline
+hello
 
 1. Developer pushes code changes to GitHub.
 2. GitHub Webhook automatically triggers Jenkins.
