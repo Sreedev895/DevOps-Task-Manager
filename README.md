@@ -42,6 +42,7 @@ Developer → GitHub → GitHub Webhook → Jenkins Pipeline → Docker Build �
 ## Deployment
 
 The application runs inside a Docker container on an AWS EC2 Ubuntu instance.
+Automated deployment tested using Jenkins CI/CD.
 
 **Application URL:** `http://YOUR-EC2-PUBLIC-IP:5000`
 
