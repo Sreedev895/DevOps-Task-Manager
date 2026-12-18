@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -28,6 +29,22 @@ pipeline {
         stage('Deploy Application') {
             steps {
                 sh 'docker compose up -d --build'
+            }
+        }
+    }
+
+    post {
+        failure {
+            withCredentials([string(
+                credentialsId: 'slack-webhook',
+                variable: 'SLACK_WEBHOOK'
+            )]) {
+                sh '''
+                    curl -sS -X POST \
+                    -H "Content-type: application/json" \
+                    --data "{\"text\":\"Jenkins BUILD FAILED! Job: ${JOB_NAME}, Build: #${BUILD_NUMBER}. Check: ${BUILD_URL}\"}" \
+                    "$SLACK_WEBHOOK" || true
+                '''
             }
         }
     }
