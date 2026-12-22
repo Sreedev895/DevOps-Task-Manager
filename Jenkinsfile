@@ -132,11 +132,8 @@ pipeline {
                                 echo "Verifying Nginx traffic..."
 
                                 for i in $(seq 1 5); do
-                                    if curl -fsS http://127.0.0.1/ \
-                                    > /dev/null; then
-                                        echo "Traffic switch successful!"
-                                        exit 0
-                                    fi
+                                    echo "Simulating traffic verification failure..."
+                                    exit 1 
                                     sleep 2
                                 done
 
