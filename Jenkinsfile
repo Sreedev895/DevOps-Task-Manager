@@ -200,41 +200,41 @@ pipeline {
             )
         }
 
-        failure {
-            emailext(
-                to: 'sreedevt6238@gmail.com',
-                subject: "FAILED: ${JOB_NAME} - Build #${BUILD_NUMBER}",
-                body: """
-                Blue-Green Deployment Failed!
+        
+failure {
+    emailext(
+        to: 'sreedevt6238@gmail.com',
+        subject: "FAILED: ${JOB_NAME} - Build #${BUILD_NUMBER}",
+        body: """
+        Blue-Green Deployment Failed!
 
-                Job: ${JOB_NAME}
-                Build: ${BUILD_NUMBER}
-                Previous Environment: ${ACTIVE_COLOR}
-                Target Environment: ${TARGET_COLOR}
-                Status: FAILURE
+        Job: ${JOB_NAME}
+        Build: ${BUILD_NUMBER}
+        Previous Environment: ${ACTIVE_COLOR}
+        Target Environment: ${TARGET_COLOR}
+        Status: FAILURE
+        """
+    )
 
-                Please check Jenkins Console Output.
-                """
-            )
+    withCredentials([
+        string(
+            credentialsId: 'slack-webhook',
+            variable: 'SLACK_WEBHOOK'
+        )
+    ]) {
+        sh '''
+            payload=$(printf \
+            '{"text":"Blue-Green Deployment FAILED - Job: %s, Build: #%s"}' \
+            "$JOB_NAME" "$BUILD_NUMBER")
 
-           sh '''
-               payload=$(printf \
-               '{"text":"Blue-Green Deployment FAILED - Job: %s, Build: #%s"}' \
-               "$JOB_NAME" "$BUILD_NUMBER")
+            curl -fsS -X POST \
+            -H 'Content-Type: application/json' \
+            --data "$payload" \
+            "$SLACK_WEBHOOK"
+        '''
+    }
+}
 
-               curl -fsS -X POST \
-               -H 'Content-Type: application/json' \
-               --data "$payload" \
-               "$SLACK_WEBHOOK"
-          '''
-            )]) {
-                sh '''
-                    curl -sS -X POST \
-                    -H 'Content-type: application/json' \
-                    --data "{\"text\":\"Blue-Green Deployment FAILED - Job: ${JOB_NAME}, Build: #${BUILD_NUMBER}\"}" \
-                    "$SLACK_WEBHOOK"
-                '''
-            }
         }
     }
 }
