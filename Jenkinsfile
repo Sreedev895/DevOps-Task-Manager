@@ -128,29 +128,24 @@ pipeline {
 
                             env.TRAFFIC_SWITCHED = 'true'
 
-                            sh '''
-                                echo "Verifying Nginx traffic..."
+                           sh '''
+    echo "Verifying Nginx traffic..."
 
-                                for i in $(seq 1 5); do
-                                    echo "Verifying Nginx traffic..."
+    i=1
+    while [ "$i" -le 5 ]; do
+        if curl -fsS http://127.0.0.1/ > /dev/null; then
+            echo "Traffic switch successful!"
+            exit 0
+        fi
 
-                                    for (i in 1..5) {
-                                        if (sh(
-                                            script: 'curl -fsS http://127.0.0.1/ > /dev/null',
-                                            returnStatus: true
-                                        ) == 0) {
-                                            echo "Traffic switch successful!"
-                                            return
-                                        }
-                                        sleep 2
-                                    }
+        echo "Waiting for Nginx..."
+        sleep 2
+        i=$((i + 1))
+    done
 
-                                    error("Traffic verification failed!")
-                                    sleep 2
-                                done
-
-                                exit 1
-                            '''
+    echo "Traffic verification failed!"
+    exit 1
+'''
 
                         } catch (err) {
                             if (env.TRAFFIC_SWITCHED == 'true') {
