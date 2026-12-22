@@ -18,7 +18,7 @@ pipeline {
                     venv/bin/python -m unittest discover -s tests -v
 
                     // Remove this line after testing failure notification
-                    exit 1
+                    
                 '''
             }
         }
