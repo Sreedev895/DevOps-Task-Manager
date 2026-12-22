@@ -132,8 +132,20 @@ pipeline {
                                 echo "Verifying Nginx traffic..."
 
                                 for i in $(seq 1 5); do
-                                    echo "Simulating traffic verification failure..."
-                                    exit 1 
+                                    echo "Verifying Nginx traffic..."
+
+                                    for (i in 1..5) {
+                                        if (sh(
+                                            script: 'curl -fsS http://127.0.0.1/ > /dev/null',
+                                            returnStatus: true
+                                        ) == 0) {
+                                            echo "Traffic switch successful!"
+                                            return
+                                        }
+                                        sleep 2
+                                    }
+
+                                    error("Traffic verification failed!")
                                     sleep 2
                                 done
 
