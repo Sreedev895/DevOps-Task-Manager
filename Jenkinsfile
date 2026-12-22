@@ -217,9 +217,16 @@ pipeline {
                 """
             )
 
-            withCredentials([string(
-                credentialsId: 'slack-webhook',
-                variable: 'SLACK_WEBHOOK'
+           sh '''
+               payload=$(printf \
+               '{"text":"Blue-Green Deployment FAILED - Job: %s, Build: #%s"}' \
+               "$JOB_NAME" "$BUILD_NUMBER")
+
+               curl -fsS -X POST \
+               -H 'Content-Type: application/json' \
+               --data "$payload" \
+               "$SLACK_WEBHOOK"
+          '''
             )]) {
                 sh '''
                     curl -sS -X POST \
