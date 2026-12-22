@@ -13,10 +13,10 @@ pipeline {
         stage('Test') {
             steps {
                 sh '''
-                    python3 -m venv venv
-                    venv/bin/pip install -r requirements.txt
-                    venv/bin/python -m unittest discover -s tests -v
-                    sh 'exit 1'
+                   python3 -m venv venv 
+                   venv/bin/pip install -r requirements.txt
+                   venv/bin/python -m unittest discover -s tests -v
+                   exit 1
                 '''
             }
         }
